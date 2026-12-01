@@ -1,5 +1,5 @@
 // Bei Änderungen an der App die Version erhöhen, damit Handys das Update laden.
-const CACHE = "egym-v8";
+const CACHE = "egym-v9";
 const ASSETS = [
   "./",
   "./index.html",
