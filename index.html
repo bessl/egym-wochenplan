@@ -46,7 +46,7 @@
          padding: 10px 12px; border-bottom: 1px solid var(--border); }
   .row:last-child { border-bottom: none; }
   .row:nth-child(even) { background: var(--card-alt); }
-  .row.done .name { color: var(--muted); text-decoration: line-through; }
+  .all-done { padding: 28px 12px; text-align: center; color: var(--muted); }
   .checks { display: flex; gap: 8px; }
   .check { width: 48px; height: 48px; border-radius: 10px; border: 2px solid var(--border);
            background: none; color: var(--text); font-weight: 600; cursor: pointer; font-size: .9rem; }
@@ -75,7 +75,7 @@
 
 <script>
 const EXERCISES = [
-  ["Latzug", 2], ["Schulterpresse", 2], ["Ruderzug", 2], ["Trizeps", 2],
+  ["Latzug", 2], ["Schulterpresse", 2], ["Ruderzug", 2], ["Trizeps", 1],
   ["Rotator", 2], ["Brustpresse", 2], ["Reverse Butterfly", 2], ["Bizeps", 1],
   ["Beinpresse", 1], ["Beinstrecker", 1], ["Beinbeuger", 1], ["Rücken", 2],
   ["Abduktor", 1], ["Adduktor", 1], ["Kickback", 1]
@@ -139,16 +139,21 @@ function render() {
   lists.innerHTML = "";
 
   const sec = document.createElement("section");
-  // Fertige Übungen nach unten, sonst ursprüngliche Reihenfolge beibehalten.
+  // Fertige Übungen (alle Durchgänge erledigt) werden ausgeblendet.
   const isDone = ([name, rounds]) =>
     Array.from({ length: rounds }, (_, i) => !!(w[name] || [])[i]).every(Boolean);
-  const ordered = [...EXERCISES.filter(e => !isDone(e)), ...EXERCISES.filter(isDone)];
-  for (const [name, rounds] of ordered) {
+  const open = EXERCISES.filter(e => !isDone(e));
+  if (!open.length) {
+    const msg = document.createElement("div");
+    msg.className = "all-done";
+    msg.textContent = "Alles erledigt 💪";
+    sec.appendChild(msg);
+  }
+  for (const [name, rounds] of open) {
     const marks = w[name] || [];
-    const count = Array.from({ length: rounds }, (_, i) => !!marks[i]).filter(Boolean).length;
 
     const row = document.createElement("div");
-    row.className = "row" + (count === rounds ? " done" : "");
+    row.className = "row";
     const label = document.createElement("span");
     label.className = "name";
     label.textContent = name;
